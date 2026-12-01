@@ -37,6 +37,7 @@ pub fn pos(id: &'static str, val: &'static str, required: bool, help: &'static s
 /// Required positional `ID`.
 pub fn id_arg() -> Arg {
     pos("id", "ID", true, "Resource id")
+        .value_parser(clap::builder::NonEmptyStringValueParser::new())
 }
 
 pub fn get_str<'a>(m: &'a ArgMatches, id: &str) -> Option<&'a str> {
