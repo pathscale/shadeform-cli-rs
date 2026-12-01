@@ -1,0 +1,13 @@
+disallowed-macros = [
+  { path = "std::println", reason = "use crate::out" },
+  { path = "std::print", reason = "use crate::out" },
+  { path = "std::eprintln", reason = "use crate::out" },
+  { path = "std::eprint", reason = "use crate::out" },
+  { path = "std::dbg", reason = "use crate::out" },
+]
+disallowed-methods = [
+  { path = "std::thread::spawn", reason = "no threads; use the nagoya reactor" },
+  { path = "std::fs::write", reason = "the CLI never writes to disk" },
+  { path = "std::fs::File::create", reason = "the CLI never writes to disk" },
+  { path = "std::fs::OpenOptions::new", reason = "the CLI never writes to disk" },
+]

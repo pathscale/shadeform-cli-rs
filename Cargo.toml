@@ -1,0 +1,36 @@
+[package]
+name = "shadeform-cli-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/pathscale/shadeform-cli-rs"
+readme = "README.md"
+description = "Small agent-friendly CLI for the Shadeform GPU cloud REST API: instances, volumes, SSH keys, templates, login, and SSH into instances"
+keywords = ["shadeform", "gpu", "cloud", "cli", "agents"]
+categories = ["command-line-utilities"]
+include = ["/src/**", "/Cargo.toml", "/README.md", "/CHANGELOG.md", "/LICENSE-MIT", "/LICENSE-APACHE", "/clippy.toml"]
+
+[[bin]]
+name = "shadeform"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", default-features = false, features = ["std", "help", "usage", "error-context", "env"] }
+nagoya = { version = "^0.1.27", default-features = false, features = ["reactor"] }
+nago-http = { version = "^0.2.3", default-features = false }
+nago-rustls = { version = "^0.2.3", default-features = false, features = ["webpki-roots"] }
+ps-rustcrypto = { version = "^0.6.2", default-features = false, features = ["alloc", "tls12", "zeroize", "rsa-pss"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+zeroize = "^1"
+
+[profile.release]
+panic = "abort"
+lto = true
+strip = true
+
+[lints.clippy]
+disallowed_methods = "deny"
+disallowed_macros = "deny"
+unwrap_used = "deny"
