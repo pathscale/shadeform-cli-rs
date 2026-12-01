@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1
+
+- `templates update` now sends PUT, as the API requires (0.1.0 sent POST and got HTTP 405)
+- Empty resource ids are rejected as a usage error instead of reaching the API
+- Errors go to stderr only (one JSON line when stderr is not a terminal), never stdout, so a failed `auth login` cannot write into a piped secret store
+- `ssh` and `scp` do not pass the API key env var to the child process
+
 ## 0.1.0
 
 Initial release.

@@ -77,10 +77,24 @@ impl Ctx {
 
     /// POST a JSON body, checked, raw. Empty-bodied POSTs pass `&serde_json::json!({})`.
     pub fn post_raw<B: Serialize + ?Sized>(&self, path: &str, body: &B) -> Result<Response> {
+        self.send_json("POST", path, body)
+    }
+
+    /// PUT a JSON body, checked, raw (templates update).
+    pub fn put_raw<B: Serialize + ?Sized>(&self, path: &str, body: &B) -> Result<Response> {
+        self.send_json("PUT", path, body)
+    }
+
+    fn send_json<B: Serialize + ?Sized>(
+        &self,
+        method: &str,
+        path: &str,
+        body: &B,
+    ) -> Result<Response> {
         let key = self.key()?;
         let bytes = serde_json::to_vec(body)?;
         http::check(self.client.send(
-            "POST",
+            method,
             &self.url(path),
             &[("X-API-KEY", key)],
             Some(("application/json", &bytes)),

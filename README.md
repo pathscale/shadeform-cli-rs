@@ -51,7 +51,7 @@ Run `shadeform <command> --help` for the flags of any command.
 | `instances update ID` | Update an instance |
 | `instances restart ID` | Restart an instance |
 | `instances delete ID` | Delete an instance (needs `--yes` unless stdin is not a terminal) |
-| `instances wait ID` | Block until the instance reaches a ready state |
+| `instances wait ID` | Block until the instance reaches a status (default `active`). Right after `restart` the API may still report `active`, so `wait` can return before the reboot |
 
 ### volumes
 

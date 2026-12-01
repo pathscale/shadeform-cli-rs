@@ -186,7 +186,7 @@ fn save(ctx: &Ctx, src: &str) -> Result<()> {
 
 fn update(ctx: &Ctx, id: &str, src: &str) -> Result<()> {
     let body = read_body(src)?;
-    ctx.post_raw(&format!("/templates/{}/update", http::enc(id)), &body)?;
+    ctx.put_raw(&format!("/templates/{}/update", http::enc(id)), &body)?;
     out::ok(ctx, "updated", id)
 }
 
