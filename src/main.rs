@@ -1,6 +1,3 @@
-// Scaffold only: removed once the lanes land and every helper has a caller.
-#![allow(dead_code)]
-
 mod auth;
 mod cli;
 mod ctx;
@@ -50,10 +47,13 @@ fn run() -> Result<()> {
 fn main() {
     if let Err(e) = run() {
         let code = e.exit_code();
-        out::info(&format!("shadeform: {e}"));
-        if !out::stdout_is_tty() {
-            let _ = out::json(
-                &serde_json::json!({ "ok": false, "error": e.kind(), "message": e.to_string(), "exit": code }),
+        // Errors never touch stdout: `auth login` pipes stdout into a secret store.
+        if out::stderr_is_tty() {
+            out::info(&format!("shadeform: {e}"));
+        } else {
+            out::info(
+                &serde_json::json!({ "ok": false, "error": e.kind(), "message": e.to_string(), "exit": code })
+                    .to_string(),
             );
         }
         std::process::exit(code);

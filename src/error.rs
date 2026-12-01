@@ -8,7 +8,6 @@ pub enum Error {
         body: String,
     },
     Auth(String),
-    NotFound(String),
     Net(String),
     Json(String),
     Usage(String),
@@ -24,7 +23,7 @@ impl Error {
                 status: 401 | 403, ..
             }
             | Error::Auth(_) => 3,
-            Error::Http { status: 404, .. } | Error::NotFound(_) => 4,
+            Error::Http { status: 404, .. } => 4,
             Error::Http { .. } | Error::Json(_) | Error::Io(_) => 1,
             Error::Usage(_) => 2,
             Error::Net(_) => 5,
@@ -35,7 +34,6 @@ impl Error {
         match self {
             Error::Http { .. } => "http",
             Error::Auth(_) => "auth",
-            Error::NotFound(_) => "not_found",
             Error::Net(_) => "network",
             Error::Json(_) => "json",
             Error::Usage(_) => "usage",
@@ -49,7 +47,6 @@ impl fmt::Display for Error {
         match self {
             Error::Http { status, body } => write!(f, "HTTP {status}: {body}"),
             Error::Auth(m) => write!(f, "auth: {m}"),
-            Error::NotFound(m) => write!(f, "not found: {m}"),
             Error::Net(m) => write!(f, "network: {m}"),
             Error::Json(m) => write!(f, "json: {m}"),
             Error::Usage(m) => write!(f, "usage: {m}"),

@@ -82,6 +82,10 @@ pub fn stdout_is_tty() -> bool {
     std::io::stdout().is_terminal()
 }
 
+pub fn stderr_is_tty() -> bool {
+    std::io::stderr().is_terminal()
+}
+
 pub fn opt<T: ToString>(v: &Option<T>) -> String {
     v.as_ref()
         .map(ToString::to_string)
